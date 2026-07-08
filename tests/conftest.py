@@ -29,15 +29,25 @@ def custom_dataset_half_split(custom_data_path):
     return load_dataset_from_dataset_id(dataset_id=custom_data_path)[0]
 
 
+class StubFeatureExtractor:
+    def __init__(self):
+        self.sampling_rate = 16000
+
+
+class StubWhisperProcessor:
+    def __init__(self):
+        self.feature_extractor = StubFeatureExtractor()
+
+    def __call__(self, audio, sampling_rate, text):
+        return {
+            "input_features": [[0.1] * 80],
+            "labels": text,
+            "sentence": text,
+            "input_length": len(audio) / sampling_rate,
+        }
+
+
 @pytest.fixture
 def mock_whisper_processor():
-    mock_processor = MagicMock(spec=WhisperProcessor)
-    mock_processor.feature_extractor = MagicMock(spec=WhisperFeatureExtractor)
-    mock_processor.feature_extractor.sampling_rate = 16000
-    mock_processor.side_effect = lambda audio, sampling_rate, text: {
-        "input_features": [[0.1] * 80],
-        "labels": text,
-        "sentence": text,
-        "input_length": len(audio) / sampling_rate,
-    }
-    return mock_processor
+    return StubWhisperProcessor()
+

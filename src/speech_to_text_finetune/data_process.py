@@ -283,6 +283,20 @@ def process_dataset(
     Process dataset to the expected format by a Whisper model and then save it locally for future use.
     """
     # Create a new column that consists of the resampled audio samples in the right sample rate for whisper
+    from datasets import Value
+    is_large_string = False
+    if isinstance(dataset, DatasetDict):
+        if len(dataset) > 0:
+            first_split = list(dataset.keys())[0]
+            if dataset[first_split].features.get("audio") == Value("large_string"):
+                is_large_string = True
+    else:
+        if dataset.features.get("audio") == Value("large_string"):
+            is_large_string = True
+
+    if is_large_string:
+        dataset = dataset.cast_column("audio", Value("string"))
+
     dataset = dataset.cast_column(
         "audio", Audio(sampling_rate=processor.feature_extractor.sampling_rate)
     )

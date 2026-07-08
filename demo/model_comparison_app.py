@@ -56,8 +56,7 @@ def setup_gradio_demo():
             sources=["microphone", "upload"],
             type="filepath",
             label="Record a message",
-            show_download_button=True,
-            max_length=30,
+            buttons=["download"],
         )
         transcribe_button = gr.Button("Transcribe")
         with gr.Row():

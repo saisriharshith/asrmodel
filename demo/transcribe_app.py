@@ -153,7 +153,7 @@ def setup_gradio_demo():
                 sources=["microphone", "upload"],
                 type="filepath",
                 label="Record a message / Upload audio file",
-                show_download_button=True,
+                buttons=["download"],
             )
             timestamps_check = gr.Checkbox(label="Show timestamps")
 

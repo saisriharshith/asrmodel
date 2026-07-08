@@ -158,6 +158,7 @@ def run_finetuning(
         logger.info("Stopping the finetuning job prematurely...")
     else:
         logger.info("Finetuning job complete.")
+    trainer.save_model(training_args.output_dir)
 
     logger.info(f"Start evaluation on {dataset['test'].num_rows} audio samples.")
     eval_results = trainer.evaluate()
